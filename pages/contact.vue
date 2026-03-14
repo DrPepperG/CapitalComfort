@@ -64,11 +64,11 @@
                 required: true,
                 options: [
                     {
-                        value: 'Maintenance List',
-                        default: true
+                        value: 'Maintenance List'
                     },
                     {
-                        value: 'General Question'
+                        value: 'General Question',
+                        default: true
                     }
                 ]
             },
@@ -101,6 +101,7 @@
     setupForm();
 
     const token = ref();
+    const turnstile = ref();
     const status= ref<'pending' | 'sending' | 'sent' | 'error'>('pending');
 
     async function submitForm() {
@@ -188,11 +189,11 @@
                         </div>
                     </div>
                     <div class="mt-4">
-                        <AppButton color="blue" size="bigFull" type="button" :disabled="status === 'sending'">
+                        <AppButton color="blue" size="bigFull" type="button" :disabled="status === 'sending'" @click="turnstile.reset()">
                             Submit
                         </AppButton>
                     </div>
-                    <NuxtTurnstile class="mt-2" v-model="token" />
+                    <NuxtTurnstile class="mt-2" ref="turnstile" v-model="token" />
                 </form>
             </AppSegment>
         </AppSection>
