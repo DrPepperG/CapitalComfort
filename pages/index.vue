@@ -46,7 +46,11 @@
                         </div>
                     </div>
                     <div>
-                        <NuxtImg class="rounded-xl" :src="img(settings.hero_image, { format: 'webp' })" />
+                        <NuxtImg 
+                            class="rounded-xl w-full h-full"
+                            alt="hero image"
+                            :src="img(settings.hero_image, { format: 'webp', height: 600, width: 1000 })"
+                        />
                     </div>
                 </div>
             </AppHero>

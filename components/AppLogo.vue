@@ -20,7 +20,11 @@
 <template>
     <NuxtLink to="/" v-bind="$attrs">
         <div class="flex flex-row items-center">
-            <NuxtImg :class="size" :src="img($settings.site_logo, { format: 'webp'})" />
+            <NuxtImg 
+                :class="size"
+                alt="Site Logo"
+                :src="img($settings.site_logo, { format: 'webp'})" 
+            />
         </div>
     </NuxtLink>
 </template>
