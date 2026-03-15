@@ -82,6 +82,24 @@
         ],
     };
 
+    // Change default selection if query parameter is used
+    (() => {
+        const { query } = useRoute();
+        if (!Object.keys(query).length) return;
+
+        contactForm.forms
+            .filter(f => f.type === 'select' && query[f.id])
+            .forEach(f => {
+                const value = String(query[f.id]);
+
+                f.options = (f.options ?? [])
+                    .filter(o => o.value !== value)
+                    .map(o => ({ ...o, default: false }));
+
+                f.options.push({ value, default: true });
+            });
+    })();
+
     const formData: any = ref({});
     function setupForm() {
         // Reset form
@@ -138,12 +156,12 @@
                     </p>
                 </AppSegment>
                 <div v-if="status === 'sent'">
-                    <AppSegment color="green">
+                    <AppSegment class="mt-2 font-bold" color="green">
                         Your message has been successfully sent, we've cleared the contact form for you.
                     </AppSegment>
                 </div>
                 <div v-else-if="status === 'error'">
-                    <AppSegment color="red">
+                    <AppSegment class="mt-2 font-bold" color="red">
                         An error has occurred, please double check your message and try again.
                     </AppSegment>
                 </div>
@@ -189,7 +207,13 @@
                         </div>
                     </div>
                     <div class="mt-4">
-                        <AppButton color="blue" size="bigFull" type="button" :disabled="status === 'sending'" @click="turnstile.reset()">
+                        <AppButton 
+                            color="blue"
+                            size="bigFull"
+                            type="button"
+                            :disabled="status === 'sending'"
+                            @click="turnstile.reset()"
+                        >
                             Submit
                         </AppButton>
                     </div>

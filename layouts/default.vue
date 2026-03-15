@@ -18,7 +18,7 @@
                         Don't worry about being locked into unnecessary contracts, we reach out to you each Spring/Fall! 
                     </template>
                     <div class="flex mt-4">
-                        <AppButton to="contact" size="big" color="orange">
+                        <AppButton :to="{ path: '/contact', query: { reason: 'Maintenance List' } }" size="big" color="orange">
                             Get Added!
                         </AppButton>
                     </div>
